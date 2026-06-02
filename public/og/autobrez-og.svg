@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#121214"/>
+      <stop offset="0.6" stop-color="#0a0a0b"/>
+      <stop offset="1" stop-color="#0a0a0b"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e6c878"/>
+      <stop offset="0.5" stop-color="#c9a14a"/>
+      <stop offset="1" stop-color="#a67c2e"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="78%" cy="18%" r="55%">
+      <stop offset="0" stop-color="#c9a14a" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#c9a14a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <!-- curtain slats -->
+  <g opacity="0.16">
+    <rect x="760" y="0" width="3" height="630" fill="#c9a14a"/>
+    <rect x="820" y="0" width="3" height="630" fill="#c9a14a"/>
+    <rect x="880" y="0" width="3" height="630" fill="#c9a14a"/>
+    <rect x="940" y="0" width="3" height="630" fill="#c9a14a"/>
+    <rect x="1000" y="0" width="3" height="630" fill="#c9a14a"/>
+    <rect x="1060" y="0" width="3" height="630" fill="#c9a14a"/>
+    <rect x="1120" y="0" width="3" height="630" fill="#c9a14a"/>
+  </g>
+  <text x="90" y="250" font-family="Georgia, serif" font-size="34" letter-spacing="10" fill="#c9a14a">SMART MOTORIZED CURTAINS &amp; BLINDS</text>
+  <text x="86" y="350" font-family="Georgia, serif" font-size="92" font-weight="800" fill="#f5f1e8">AUTO<tspan fill="url(#gold)">BREZ</tspan></text>
+  <text x="90" y="430" font-family="Georgia, serif" font-size="44" fill="#f5f1e8" opacity="0.85">Let Light Move to Your Mood.</text>
+  <text x="90" y="500" font-family="Arial, sans-serif" font-size="26" fill="#f5f1e8" opacity="0.55">App, voice &amp; scene control · 5-year warranty · Matter certified</text>
+</svg>

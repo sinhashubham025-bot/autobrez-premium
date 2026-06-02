@@ -1,0 +1,134 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-gold: #c9a14a;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-ink-900 text-cream font-sans antialiased;
+    text-rendering: optimizeLegibility;
+    /* Cinematic film grain — a fixed, GPU-cheap SVG noise overlay that gives
+       flat charcoal surfaces a tactile, premium texture. */
+    position: relative;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Respect users who prefer reduced motion. */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+
+  ::selection {
+    background: rgba(201, 161, 74, 0.35);
+    color: #f5f1e8;
+  }
+
+  /* Accessible focus ring for keyboard users. */
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+
+  /* Custom scrollbar (progressive enhancement). */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0a0a0b;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #26262b;
+    border-radius: 8px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #c9a14a;
+  }
+}
+
+@layer components {
+  /* Glassmorphism surface used across cards & nav. */
+  .glass {
+    @apply border border-white/10 bg-white/5 shadow-inner-line backdrop-blur-xl;
+  }
+
+  .glass-strong {
+    @apply border border-white/10 bg-ink-800/70 shadow-glass backdrop-blur-2xl;
+  }
+
+  /* Reusable premium card surface — consolidates the repeated card pattern
+     and standardizes the gold-lift hover micro-interaction across sections. */
+  .card-luxe {
+    @apply rounded-2xl border border-white/10 bg-white/[0.03] shadow-inner-line transition-all duration-300 ease-out will-change-transform hover:-translate-y-1 hover:border-gold/40 hover:bg-white/[0.05] hover:shadow-glass-lg;
+  }
+
+  /* Hairline gold divider with feathered ends. */
+  .divider-gold {
+    @apply h-px w-full bg-gradient-to-r from-transparent via-gold/40 to-transparent;
+  }
+
+  /* Ambient gold glow — drop behind hero/feature focal points. */
+  .glow-gold {
+    @apply pointer-events-none absolute rounded-full bg-gold/20 blur-3xl;
+  }
+
+  /* Gold gradient text with a slow, living champagne shimmer. */
+  .text-gradient-gold {
+    @apply bg-gold-sheen bg-clip-text text-transparent;
+    background-size: 200% auto;
+    @apply motion-safe:animate-gold-pan;
+  }
+
+  /* Section vertical rhythm. */
+  .section {
+    @apply px-6 py-20 sm:px-8 md:py-28 lg:px-12;
+  }
+
+  .container-luxe {
+    @apply mx-auto w-full max-w-7xl;
+  }
+
+  /* Small uppercase eyebrow label. */
+  .eyebrow {
+    @apply text-xs font-medium uppercase tracking-luxe text-gold;
+  }
+
+  /* Primary gold button — lifts and intensifies its glow on hover. */
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gold-gradient px-7 py-3.5 text-sm font-semibold text-ink-900 shadow-gold-sm transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-gold-lg hover:brightness-110 focus-visible:outline-offset-4 active:translate-y-0 active:scale-[0.98];
+  }
+
+  /* Secondary outline button. */
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-gold/50 px-7 py-3.5 text-sm font-semibold text-gold transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-gold hover:bg-gold/10 hover:shadow-gold-sm active:translate-y-0 active:scale-[0.98];
+  }
+
+  /* Balanced multi-line headings (no orphan words). */
+  .text-balance {
+    text-wrap: balance;
+  }
+}

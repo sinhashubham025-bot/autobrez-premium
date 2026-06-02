@@ -1,0 +1,48 @@
+{
+  "name": "autobrez-premium",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AUTOBREZ — premium single-page marketing site for smart motorized curtains and blinds.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "env:pull": "vercel env pull .env.local",
+    "deploy:preview": "vercel",
+    "deploy:prod": "vercel --prod",
+    "lighthouse": "lighthouse http://localhost:3000 --only-categories=performance,accessibility,best-practices,seo --view",
+    "lighthouse:mobile": "lighthouse http://localhost:3000 --form-factor=mobile --screenEmulation.mobile --only-categories=performance,accessibility,best-practices,seo --output=html --output-path=./lighthouse-report.html"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^0.10.4",
+    "framer-motion": "^11.11.17",
+    "next": "^15.1.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-hook-form": "^7.54.0"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.1",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vercel/config": "^0.5.1",
+    "@vitejs/plugin-react": "^4.7.0",
+    "autoprefixer": "^10.4.20",
+    "jsdom": "^25.0.1",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.16",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.9"
+  },
+  "engines": {
+    "node": ">=18.18.0"
+  }
+}
